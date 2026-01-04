@@ -8,7 +8,7 @@
         echo "
             <script>
                 alert('Data berhasil dihapus!');
-                document.location.href = 'index.php';
+                document.location.href = 'kamar.php';
             </script>
         ";
 
@@ -16,7 +16,7 @@
         echo "
             <script>
                 alert('Data gagal dihapus!');
-                document.location.href = 'index.php';
+                document.location.href = 'kamar.php';
             </script>
         ";
     }

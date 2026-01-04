@@ -1,28 +1,32 @@
 <?php
-    session_start();
-    if( isset($_SESSION["login"]) ) {
-        header("Location: login.php");
-        exit;
-    }
 
-    require("function.php");
+session_start();
+require "function.php";
 
-$error = "";
-// menampung pesan eror
-    if(isset($_POST['tombol_login'])){
-        // jika tombol login ditekan, iset buat nunjukin kalo dia 
-        // echo login($_POST);  
-        if(login($_POST) == 1){
-            // 1 berarti udah bisa dan lanjut ke index
+$error = '';
 
-            header("Location: index.php");
-            exit;
-        }else{
-            $error = login($_POST);
-       
+if (isset($_POST['tombol_login'])) {
+
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+
+    $result = query("SELECT * FROM admin WHERE username = '$username'");
+    if (!$result || count($result) === 0) {
+            $error = "Username tidak ditemukan!";
+        } else {
+            $user = $result[0];
+
+            if (!password_verify($password, $user['password'])) {
+                $error = "Password salah!";
+            } else {
+                $_SESSION['login'] = true;
+                $_SESSION['username'] = $user['username'];
+
+                header("Location: kamar.php");
+                exit;
+            }
         }
     }
-
 
 ?>
 
@@ -79,7 +83,7 @@ $error = "";
                     <!-- Nama Lengkap -->
                     <div class="mb-3">
                         <label class="form-label fw-bold">Username</label>
-                        <input type="text" name="username" class="form-control" placeholder="Masukkan usernama..." autocomplete="off" required>
+                        <input type="text" name="username" class="form-control" placeholder="Masukkan username..." autocomplete="off" required>
                     </div>
 
 

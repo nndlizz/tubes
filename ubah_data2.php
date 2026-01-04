@@ -9,22 +9,22 @@ session_start();
     require("function.php");
     $id = $_GET['id'];
 
-    $query = query("SELECT * FROM kategori WHERE id_kategori = $id")[0];
-    $kategori = $query;
+    $query = query("SELECT * FROM fasilitas WHERE id = $id")[0];
+    $fasilitas = $query;
 
     if(isset($_POST['tombol_submit'])){
         if(ubah_data2($_POST) > 0){
             echo "
                 <script>
                     alert('Data berhasil diubah!');
-                    document.location.href = 'kategori.php';
+                    document.location.href = 'fasilitas.php';
                 </script>
             ";
         }else{
             echo "
                 <script>
                     alert('Data gagal diubah!');
-                    document.location.href = 'kategori.php';
+                    document.location.href = 'fasilitas.php';
                 </script>
             ";
         }
@@ -43,20 +43,35 @@ session_start();
 <body>
 
 <div class="container p-4">
-    <h2>Ubah Data Kategori</h2>
-    <a href="kategori.php">Kembali</a>
+    <h2>Ubah Data Fasilitas</h2>
+    <a href="fasilitas.php">Kembali</a>
 
     <div class="col-md-6 mt-3">
-        <form action="" method="POST">
+        <form action="" method="POST" enctype="multipart/form-data">
 
             <!-- Hidden ID -->
-            <input type="hidden" name="id_kategori" value="<?= $kategori['id_kategori']; ?>">
+            <input type="hidden" name="id" value="<?= $fasilitas['id']; ?>">
 
             <div class="mb-3">
-                <label class="form-label fw-bold">Nama Kategori</label>
-                <input type="text" class="form-control" name="nama_kategori" value="<?= $kategori['nama_kategori']; ?>">
+                <label class="form-label fw-bold">Nama Fasilitas</label>
+                <input type="text" class="form-control" name="nama_fasilitas" value="<?= $fasilitas['nama_fasilitas']; ?>">
             </div>
+            <div class="mb-3">
+                          <label>Gambar</label><br>
 
+                          <!-- tampilkan gambar lama -->
+                          <img src="img/<?= $fasilitas['gambar']; ?>" width="120" class="mb-2">
+
+                          <!-- simpan nama file lama -->
+                          <input type="hidden" name="gambarLama" value="<?= $fasilitas['gambar']; ?>">
+
+                          <!-- input file untuk upload baru -->
+                          <input type="file" class="form-control" name="gambar">
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Deskripsi</label>
+                <textarea class="form-control" name="deskripsi"><?= $fasilitas['deskripsi']; ?></textarea>
+            </div>
             <button type="submit" name="tombol_submit" class="btn btn-primary">Update</button>
 
         </form>

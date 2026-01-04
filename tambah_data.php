@@ -8,7 +8,7 @@ session_start();
 
 require("function.php");
 
-$query = query("SELECT * FROM kategori");
+$query = query("SELECT * FROM kamar");
 $kategori = $query;
 
     // kita cek terlebih dahulu ketika tombol_submit ditekan
@@ -17,14 +17,14 @@ $kategori = $query;
             echo "
                 <script>
                     alert('Data berhasil dimasukkan ke database!');
-                    document.location.href = 'index.php';
+                    document.location.href = 'kamar.php';
                 </script>
             ";
         }else{
             echo "
                 <script>
                     alert('Data gagal dimasukkan ke database!');
-                    document.location.href = 'index.php';
+                    document.location.href = 'kamar.php';
                 </script>
             ";
         }
@@ -37,7 +37,7 @@ $kategori = $query;
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE v4 | Dashboard</title>
+    <title>Tambah Data | Kamar</title>
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -121,7 +121,7 @@ $kategori = $query;
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
-      <nav class="app-header navbar navbar-expand bg-body">
+      <nav class="app-header navbar navbar-expand bg-primary-subtle">
         <!--begin::Container-->
         <div class="container-fluid">
           <!--begin::Start Navbar Links-->
@@ -156,6 +156,7 @@ $kategori = $query;
                   <!-- Icon profil default -->
                   <i class="bi bi-person-circle fs-4 me-2"></i>
                   <!-- Username tampil di kanan icon -->
+                  <h7>Hi!</h7>
                   <span class="fw-bold">
                       <?= htmlspecialchars($_SESSION['username']); ?>
                   </span>
@@ -165,7 +166,7 @@ $kategori = $query;
                   <!-- HEADER DROPDOWN -->
                   <div class="text-center mb-3">
                       <!-- Icon besar -->
-                      <i class="bi bi-person-circle" style="font-size: 60px;"></i>
+                      <!-- <i class="bi bi-person-circle" style="font-size: 60px;"></i> -->
                       <h6 class="mt-2 mb-0"><?= htmlspecialchars($_SESSION['username']); ?></h6>
               </div>
                   <div class="d-grid gap-2">
@@ -184,27 +185,27 @@ $kategori = $query;
       </nav>
       <!--end::Header-->
       <!--begin::Sidebar-->
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <aside class="app-sidebar bg-primary-subtle shadow" data-bs-theme="primary-subtle">
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
           <a href="index.php" class="brand-link">
             <!--begin::Brand Image-->
             <img
-              src="dist/assets/img/AdminLTELogo.png"
+              src="dist/assets/img/logo.jpeg"
               alt="AdminLTE Logo"
-              class="brand-image opacity-75 shadow"
+              class="brand-image opacity-75 shadow rounded-circle"
             />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">Galeri Buku</span>
+            <span class="brand-text fw-light">KamZone</span>
             <!--end::Brand Text-->
           </a>
           <!--end::Brand Link-->
         </div>
         <!--end::Sidebar Brand-->
         <!--begin::Sidebar Wrapper-->
-        <div class="sidebar-wrapper">
+        <div class="sidebar-wrapper bg-primary-subtle">
           <nav class="mt-2">
             <!--begin::Sidebar Menu-->
             <ul
@@ -219,21 +220,21 @@ $kategori = $query;
                 <a href="#" class="nav-link active">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
-                    Data Galeri Buku
+                    KamZone Dashboard
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="index.php" class="nav-link active">
+                    <a href="kamar.php" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Daftar Buku</p>
+                      <p>Kamar</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="kategori.php" class="nav-link">
+                    <a href="fasilitas.php" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Kategori</p>
+                      <p>Fasilitas</p>
                     </a>
                   </li>
                 </ul>
@@ -268,11 +269,11 @@ $kategori = $query;
             <!--begin::Row-->
             <div class="row">
               <div class="col-sm-6">
-                <h3 class="mb-0">Tambah Data Produk</h3>
+                <h3 class="mb-0">Tambah Data Kamar</h3>
               </div>
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-end">
-                  <li class="breadcrumb-item"><a href="index.php">Kembali</a></li>
+                  <li class="breadcrumb-item"><a href="kamar.php">Kembali</a></li>
                 </ol>
               </div>
             </div>
@@ -293,39 +294,20 @@ $kategori = $query;
               <!-- =============== ISI FORM NYA DI SINI =============== -->
                 <form action="" method="post" enctype="multipart/form-data"> 
                     <div class="mb-3">
-                        <label class="form-label">Judul Buku</label>
-                        <input type="text" class="form-control" name="judul_buku" placeholder="Judulnya apa..">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Deskripsi</label>
-                        <textarea class="form-control" name="deskripsi" rows="3" placeholder="Tulis deskripsinya ya.."></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Nama Penulis</label>
-                        <input type="text" class="form-control" name="nama_penulis" placeholder="Nama penulisnya siapa..">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Nama Penerbit</label>
-                        <input type="text" class="form-control" name="nama_penerbit" placeholder="Penerbitnya dari mana..">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tahun Terbit</label>
-                        <input type="number" class="form-control" name="tahun_terbit" placeholder="Kapan terbitnya..">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Kategori Buku</label>
-                        <select name="id_kategori" class="form-select" required>
-                            <option value="">-- Pilih Kategori --</option>
-                           
-                            <?php foreach($kategori as $row): ?>
-                                <option value="<?= $row["id_kategori"] ?>"><?= $row["nama_kategori"] ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                        <label class="form-label">Nama Kamar</label>
+                        <input type="text" class="form-control" name="nama" placeholder="Namanya apa..">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Gambar</label>
                         <input type="file" class="form-control" name="gambar">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipe Kamar</label>
+                        <input type="text" class="form-control" name="tipe" placeholder="Tipe kamarnya apa..">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Harga</label>
+                        <input type="number" class="form-control" name="harga" placeholder="Harganya berapa..">
                     </div>
                     <div class="mb-3">
                         <button class="btn-sm btn btn-primary" name="tombol_submit">Submit</button>

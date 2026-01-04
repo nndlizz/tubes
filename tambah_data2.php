@@ -8,7 +8,7 @@ session_start();
 
 require("function.php");
 
-$query = query("SELECT * FROM kategori");
+$query = query("SELECT * FROM fasilitas");
 $kategori = $query;
 
     // kita cek terlebih dahulu ketika tombol_submit ditekan
@@ -17,14 +17,15 @@ $kategori = $query;
             echo "
                 <script>
                     alert('Data berhasil dimasukkan ke database!');
-                    document.location.href = 'kategori.php';
+                    document.location.href = 'fasilitas.php';
                 </script>
             ";
+           
         }else{
             echo "
                 <script>
                     alert('Data gagal dimasukkan ke database!');
-                    document.location.href = 'kategori.php';
+                    document.location.href = 'fasilitas.php';
                 </script>
             ";
         }
@@ -37,7 +38,7 @@ $kategori = $query;
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE v4 | Dashboard</title>
+    <title>Tambah Data | Fasilitas</title>
 
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -121,20 +122,20 @@ $kategori = $query;
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
-      <nav class="app-header navbar navbar-expand bg-body">
+      <nav class="app-header navbar navbar-expand bg-primary-subtle">
         <!--begin::Container-->
         <div class="container-fluid">
           <!--begin::Start Navbar Links-->
-          <ul class="navbar-nav">
-            <li class="nav-item">
+          <ul class="navbar-nav bg-primary-subtle">
+            <li class="nav-item bg-primary-subtle">
               <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
                 <i class="bi bi-list"></i>
               </a>
             </li>
-            <li class="nav-item d-none d-md-block">
+            <li class="nav-item d-none d-md-block bg-primary-subtle">
               <a href="#" class="nav-link">Home</a>
             </li>
-            <li class="nav-item d-none d-md-block">
+            <li class="nav-item d-none d-md-block bg-primary-subtle">
               <a href="#" class="nav-link">Contact</a>
             </li>
           </ul>
@@ -151,11 +152,12 @@ $kategori = $query;
             <!--end::Navbar Search-->
 
             <!-- Dropdown User -->
-          <li class="nav-item dropdown">
-              <a class="nav-link d-flex align-items-center" data-bs-toggle="dropdown" href="#" role="button">
+          <li class="nav-item dropdown bg-primary-subtle">
+              <a class="nav-link d-flex align-items-center bg-primary-subtle" data-bs-toggle="dropdown" href="#" role="button">
                   <!-- Icon profil default -->
-                  <i class="bi bi-person-circle fs-4 me-2"></i>
+                  <!-- <i class="bi bi-person-circle fs-4 me-2"></i> -->
                   <!-- Username tampil di kanan icon -->
+                  <h7>Hi!</h7>
                   <span class="fw-bold">
                       <?= htmlspecialchars($_SESSION['username']); ?>
                   </span>
@@ -184,20 +186,20 @@ $kategori = $query;
       </nav>
       <!--end::Header-->
       <!--begin::Sidebar-->
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <aside class="app-sidebar bg-primary-subtle shadow" data-bs-theme="primary-subtle">
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
           <a href="index.php" class="brand-link">
             <!--begin::Brand Image-->
             <img
-              src="dist/assets/img/AdminLTELogo.png"
+              src="dist/assets/img/logo.jpeg"
               alt="AdminLTE Logo"
-              class="brand-image opacity-75 shadow"
+              class="brand-image opacity-75 shadow rounded-circle"
             />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">Galeri Buku</span>
+            <span class="brand-text fw-light">KamZone</span>
             <!--end::Brand Text-->
           </a>
           <!--end::Brand Link-->
@@ -219,21 +221,21 @@ $kategori = $query;
                 <a href="#" class="nav-link active">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
-                    Data Galeri Buku
+                    KamZone Dashboard
                     <i class="nav-arrow bi bi-chevron-right"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="index.php" class="nav-link active">
+                    <a href="kamar.php" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Daftar Buku</p>
+                      <p>Kamar</p>
                     </a>
                   </li>
                   <li class="nav-item">
-                    <a href="kategori.php" class="nav-link">
+                    <a href="fasilitas.php" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Kategori</p>
+                      <p>Fasilitas</p>
                     </a>
                   </li>
                 </ul>
@@ -272,7 +274,7 @@ $kategori = $query;
               </div>
               <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-end">
-                  <li class="breadcrumb-item"><a href="kategori.php">Kembali</a></li>
+                  <li class="breadcrumb-item"><a href="fasilitas.php">Kembali</a></li>
                 </ol>
               </div>
             </div>
@@ -291,12 +293,19 @@ $kategori = $query;
               <!--begin::Col-->
               <div class="col-md-6">
               <!-- =============== ISI FORM NYA DI SINI =============== -->
-                <form action="" method="post"> 
+                <form action="" method="post" enctype="multipart/form-data"> 
                     <div class="mb-3">
-                        <label class="form-label">Nama Kategori</label>
-                        <input type="text" class="form-control" name="nama_kategori" placeholder="Mau nambahin kategori apa..">
+                        <label class="form-label">Nama Fasilitas</label>
+                        <input type="text" class="form-control" name="nama_fasilitas" placeholder="Mau nambahin fasilitas apa..">
                     </div>
-                    
+                    <div class="mb-3">
+                        <label class="form-label">Gambar</label>
+                        <input type="file" class="form-control" name="gambar" placeholder="Mau nambahin gambar apa..">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Deskripsi</label>
+                        <input type="text-area" class="form-control" name="deskripsi" placeholder="Mau nambahin deskripsi apa..">
+                    </div>
                     <div class="mb-3">
                         <button class="btn-sm btn btn-primary" name="tombol_submit">Submit</button>
                     </div>

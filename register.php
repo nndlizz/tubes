@@ -77,6 +77,13 @@
                     </div>
 
 
+                    <!-- Kontak -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Kontak</label>
+                        <input type="text" name="kontak" class="form-control" placeholder="Masukkan kontak..." autocomplete="off" required>
+                    </div>
+
+
                     <!-- Email -->
                     <div class="mb-3">
                         <label class="form-label fw-bold">Email</label>
